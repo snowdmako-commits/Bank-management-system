@@ -66,3 +66,20 @@ class BankAccount:
 
         for transaction in self.transactions:
             print(transaction)
+
+
+    @classmethod
+    def showAllAccountCount(cls):
+        print(f"Total Accounts: {cls.countOfUsers}")
+
+    @classmethod
+    def changeBankName(cls, name):
+        try:
+            if not name.strip():
+                raise ValueError("Bank name cannot be empty!")
+
+            cls.bankName = name
+            print(f"Bank name changed to {cls.bankName}")
+
+        except ValueError as e:
+            print(e)
