@@ -5,3 +5,28 @@ class BankService:
 
     def __init__(self):
         self.accounts = []
+
+    def createAccount(self, owner, accountNumber, balance=0):
+
+        try:
+            if not owner.strip():
+                raise ValueError("Owner name cannot be empty!")
+
+            if not accountNumber.strip():
+                raise ValueError("Account number cannot be empty!")
+
+            if balance < 0:
+                raise ValueError("Balance cannot be negative!")
+
+            for account in self.accounts:
+                if account.accountNumber == accountNumber:
+                    raise ValueError("Account already exists!")
+
+            account = BankAccount(owner, accountNumber, balance)
+
+            self.accounts.append(account)
+            print("Bank account created successfully!")
+
+        except ValueError as e:
+            print(e)
+
