@@ -30,3 +30,11 @@ class BankService:
         except ValueError as e:
             print(e)
 
+    def showAllAccounts(self):
+        if not self.accounts:
+            print("No accounts found!")
+            return
+
+        for account in self.accounts:
+            account.show_balance()
+            print("-" * 30)
