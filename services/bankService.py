@@ -58,3 +58,15 @@ class BankService:
 
         if account:
             account.withdraw(amount)
+
+    def showBalance(self, accountNumber):
+        account = self.findAccount(accountNumber)
+
+        if account:
+            account.show_balance()
+
+    def showTransactions(self, accountNumber):
+        account = self.findAccount(accountNumber)
+
+        if account:
+            account.showTransactions()
