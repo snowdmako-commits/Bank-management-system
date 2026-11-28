@@ -70,3 +70,24 @@ class BankService:
 
         if account:
             account.showTransactions()
+
+    def makePayment(self, accountNumber, amount, paymentType):
+        account = self.findAccount(accountNumber)
+
+        if not account:
+            return 
+        try:
+            if paymentType == "cash":
+                payment = CashPayment()
+
+            elif paymentType == "card":
+                payment = CardPayment()
+
+            else:
+                raise ValueError("Invalid payment type!")
+
+            payment.pay(account, amount)
+
+        except ValueError as e:
+            print(e)
+
