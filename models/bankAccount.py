@@ -33,3 +33,23 @@ class BankAccount:
 
         except ValueError as e:
             print(e)
+
+    def withdraw(self, amount):
+        try:
+            self.validateAmount(amount)
+
+            if amount > self.balance:
+                raise ValueError("Insufficient balance!")
+
+            self.balance -= amount
+
+            from models.transaction import Transaction
+
+            transaction = Transaction(len(self.transactions) + 1,"Withdraw",amount,self.accountNumber)
+
+            self.transactions.append(transaction)
+
+            print(f"{amount} AZN withdrawn successfully!")
+
+        except ValueError as e:
+            print(e)
