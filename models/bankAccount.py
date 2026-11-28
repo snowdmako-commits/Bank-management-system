@@ -17,3 +17,19 @@ class BankAccount:
             raise ValueError("Amount must be greater than zero!")
 
         return True
+
+    def deposit(self, amount):
+        try:
+            self.validateAmount(amount)
+            self.balance += amount
+
+            from models.transaction import Transaction
+
+            transaction = Transaction(len(self.transactions) + 1,"Deposit",amount,self.accountNumber)
+
+            self.transactions.append(transaction)
+
+            print(f"{amount} AZN deposited successfully!")
+
+        except ValueError as e:
+            print(e)
