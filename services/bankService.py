@@ -38,3 +38,12 @@ class BankService:
         for account in self.accounts:
             account.show_balance()
             print("-" * 30)
+
+    def findAccount(self, accountNumber):
+        for account in self.accounts:
+            if account.accountNumber == accountNumber:
+                return account
+
+        print("Account not found!")
+        return None
+    
