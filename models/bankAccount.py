@@ -53,3 +53,16 @@ class BankAccount:
 
         except ValueError as e:
             print(e)
+
+    def show_balance(self):
+        print(f"Owner: {self.owner}")
+        print(f"Account Number: {self.accountNumber}")
+        print(f"Balance: {self.balance} AZN")
+
+    def showTransactions(self):
+        if not self.transactions:
+            print("No transactions found!")
+            return
+
+        for transaction in self.transactions:
+            print(transaction)
