@@ -46,4 +46,15 @@ class BankService:
 
         print("Account not found!")
         return None
-    
+
+    def deposit(self, accountNumber, amount):
+        account = self.findAccount(accountNumber)
+
+        if account:
+            account.deposit(amount)
+
+    def withdraw(self, accountNumber, amount):
+        account = self.findAccount(accountNumber)
+
+        if account:
+            account.withdraw(amount)
